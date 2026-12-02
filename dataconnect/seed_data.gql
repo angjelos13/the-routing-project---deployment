@@ -1,0 +1,89 @@
+mutation CreateSeedData @transaction {
+  user_insertMany(data: [
+    {
+      id: "550e8400-e29b-41d4-a716-446655440000",
+      username: "alex_quiz",
+      email: "alex@example.com",
+      currentLevel: "Beginner"
+    },
+    {
+      id: "660e8400-e29b-41d4-a716-446655440001",
+      username: "jordan_dev",
+      email: "jordan@example.com",
+      currentLevel: "Advanced"
+    },
+    {
+      id: "770e8400-e29b-41d4-a716-446655440002",
+      username: "sam_learner",
+      email: "sam@example.com",
+      currentLevel: "Intermediate"
+    }
+  ])
+  
+  category_insertMany(data: [
+    {
+      id: "10000000-0000-0000-0000-000000000001",
+      name: "JavaScript",
+      difficultyLevel: "Intermediate"
+    },
+    {
+      id: "10000000-0000-0000-0000-000000000002",
+      name: "GraphQL",
+      difficultyLevel: "Advanced"
+    }
+  ])
+
+  question_insertMany(data: [
+    {
+      id: "20000000-0000-0000-0000-000000000001",
+      text: "What is a closure in JavaScript?",
+      correctAnswerIndex: 0,
+      options: ["Function bundled with lexical scope", "A global variable", "A DOM element", "A CSS style"],
+      explanation: "Closures allow a function to access variables from its outer scope.",
+      categoryId: "10000000-0000-0000-0000-000000000001"
+    },
+    {
+      id: "20000000-0000-0000-0000-000000000002",
+      text: "What is a query in GraphQL?",
+      correctAnswerIndex: 1,
+      options: ["A mutation", "A read operation", "A deletion", "A database configuration"],
+      explanation: "Queries are used to fetch data from the server.",
+      categoryId: "10000000-0000-0000-0000-000000000002"
+    }
+  ])
+
+  quizSession_insertMany(data: [
+    {
+      id: "30000000-0000-0000-0000-000000000001",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      startTime: "2023-10-27T10:00:00Z",
+      endTime: "2023-10-27T10:30:00Z",
+      totalScore: 85
+    },
+    {
+      id: "30000000-0000-0000-0000-000000000002",
+      userId: "660e8400-e29b-41d4-a716-446655440001",
+      startTime: "2023-10-27T11:00:00Z",
+      endTime: "2023-10-27T11:20:00Z",
+      totalScore: 95
+    }
+  ])
+
+  userAnswer_insertMany(data: [
+    {
+      id: "40000000-0000-0000-0000-000000000001",
+      quizSessionId: "30000000-0000-0000-0000-000000000001",
+      questionId: "20000000-0000-0000-0000-000000000001",
+      selectedIndex: 0,
+      isCorrect: true
+    }
+  ])
+
+  bookmark_insertMany(data: [
+    {
+      id: "50000000-0000-0000-0000-000000000001",
+      userId: "550e8400-e29b-41d4-a716-446655440000",
+      questionId: "20000000-0000-0000-0000-000000000001"
+    }
+  ])
+}

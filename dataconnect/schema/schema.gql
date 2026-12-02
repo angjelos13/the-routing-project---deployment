@@ -1,0 +1,41 @@
+type User @table {
+  username: String!
+  email: String!
+  avatarUrl: String
+  currentLevel: String
+}
+
+type Category @table {
+  name: String!
+  description: String
+  difficultyLevel: String
+}
+
+type Question @table {
+  text: String!
+  correctAnswerIndex: Int!
+  options: [String!]!
+  explanation: String!
+  codeSnippet: String
+  mediaUrl: String
+  category: Category!
+}
+
+type QuizSession @table {
+  startTime: Timestamp!
+  endTime: Timestamp!
+  totalScore: Int!
+  user: User!
+}
+
+type UserAnswer @table {
+  selectedIndex: Int!
+  isCorrect: Boolean!
+  quizSession: QuizSession!
+  question: Question!
+}
+
+type Bookmark @table {
+  user: User!
+  question: Question!
+}

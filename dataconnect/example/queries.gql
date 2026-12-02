@@ -1,0 +1,164 @@
+mutation CreateUser @auth(level: USER) {
+  user_insert(data: {
+    id_expr: "auth.uid",
+    username: "new_user",
+    email: "user@example.com"
+  })
+}
+
+mutation UpdateUser @auth(level: USER) {
+  user_update(key: {id_expr: "auth.uid"}, data: {username: "updated_username"})
+}
+
+mutation DeleteUser @auth(level: USER) {
+  user_delete(key: {id_expr: "auth.uid"})
+}
+
+query GetUser @auth(level: USER) {
+  user(key: {id_expr: "auth.uid"}) {
+    username
+    email
+  }
+}
+
+query ListAllUsers @auth(level: PUBLIC, insecureReason: "Publicly accessible user list is required for community features.") {
+  users {
+    username
+    currentLevel
+  }
+}
+
+mutation CreateCategory @auth(level: PUBLIC, insecureReason: "Publicly accessible categories are required for all users.") {
+  category_insert(data: {name: "Programming", difficultyLevel: "Easy"})
+}
+
+mutation UpdateCategory @auth(level: PUBLIC, insecureReason: "Public categories can be managed by community admins.") {
+  category_update(key: {id: "00000000-0000-0000-0000-000000000000"}, data: {difficultyLevel: "Medium"})
+}
+
+mutation DeleteCategory @auth(level: PUBLIC, insecureReason: "Public categories can be managed by community admins.") {
+  category_delete(key: {id: "00000000-0000-0000-0000-000000000000"})
+}
+
+query GetCategory @auth(level: PUBLIC, insecureReason: "Publicly accessible categories.") {
+  category(id: "00000000-0000-0000-0000-000000000000") {
+    name
+  }
+}
+
+query ListCategories @auth(level: PUBLIC, insecureReason: "Publicly accessible categories.") {
+  categories {
+    name
+  }
+}
+
+mutation CreateQuestion @auth(level: PUBLIC, insecureReason: "Publicly accessible quiz bank.") {
+  question_insert(data: {
+    text: "What is FDC?",
+    correctAnswerIndex: 0,
+    options: ["Firebase Data Connect", "Not FDC"],
+    explanation: "It stands for Firebase Data Connect.",
+    category: {id: "00000000-0000-0000-0000-000000000000"}
+  })
+}
+
+mutation UpdateQuestion @auth(level: PUBLIC, insecureReason: "Public quiz bank updates.") {
+  question_update(key: {id: "00000000-0000-0000-0000-000000000000"}, data: {text: "Updated text?"})
+}
+
+mutation DeleteQuestion @auth(level: PUBLIC, insecureReason: "Public quiz bank management.") {
+  question_delete(key: {id: "00000000-0000-0000-0000-000000000000"})
+}
+
+query GetQuestion @auth(level: PUBLIC, insecureReason: "Public access to quiz questions.") {
+  question(id: "00000000-0000-0000-0000-000000000000") {
+    text
+  }
+}
+
+query ListQuestions @auth(level: PUBLIC, insecureReason: "Public quiz discovery.") {
+  questions {
+    text
+  }
+}
+
+mutation CreateQuizSession @auth(level: USER) {
+  quizSession_insert(data: {
+    startTime_expr: "request.time",
+    endTime_expr: "request.time",
+    totalScore: 0,
+    user: {id_expr: "auth.uid"}
+  })
+}
+
+mutation UpdateQuizSession @auth(level: USER) {
+  quizSession_update(key: {id: "00000000-0000-0000-0000-000000000000"}, data: {totalScore: 10})
+}
+
+mutation DeleteQuizSession @auth(level: USER) {
+  quizSession_delete(key: {id: "00000000-0000-0000-0000-000000000000"})
+}
+
+query GetQuizSession @auth(level: USER) {
+  quizSession(id: "00000000-0000-0000-0000-000000000000") {
+    totalScore
+  }
+}
+
+query ListMySessions @auth(level: USER) {
+  quizSessions(where: {userId: {eq_expr: "auth.uid"}}) {
+    totalScore
+  }
+}
+
+mutation CreateUserAnswer @auth(level: USER) {
+  userAnswer_insert(data: {
+    selectedIndex: 0,
+    isCorrect: true,
+    quizSession: {id: "00000000-0000-0000-0000-000000000000"},
+    question: {id: "00000000-0000-0000-0000-000000000000"}
+  })
+}
+
+mutation UpdateUserAnswer @auth(level: USER) {
+  userAnswer_update(key: {id: "00000000-0000-0000-0000-000000000000"}, data: {selectedIndex: 1})
+}
+
+mutation DeleteUserAnswer @auth(level: USER) {
+  userAnswer_delete(key: {id: "00000000-0000-0000-0000-000000000000"})
+}
+
+query GetUserAnswer @auth(level: USER) {
+  userAnswer(id: "00000000-0000-0000-0000-000000000000") {
+    isCorrect
+  }
+}
+
+query ListUserAnswers @auth(level: USER) {
+  userAnswers {
+    isCorrect
+  }
+}
+
+mutation CreateBookmark @auth(level: USER) {
+  bookmark_insert(data: {
+    userId_expr: "auth.uid",
+    question: {id: "00000000-0000-0000-0000-000000000000"}
+  })
+}
+
+mutation DeleteBookmark @auth(level: USER) {
+  bookmark_delete(key: {id: "00000000-0000-0000-0000-000000000000"})
+}
+
+query GetBookmark @auth(level: USER) {
+  bookmark(id: "00000000-0000-0000-0000-000000000000") {
+    questionId
+  }
+}
+
+query ListMyBookmarks @auth(level: USER) {
+  bookmarks(where: {userId: {eq_expr: "auth.uid"}}) {
+    questionId
+  }
+}
